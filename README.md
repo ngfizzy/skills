@@ -7,6 +7,7 @@ Personal agent skills, shared for anyone to use.
 | Skill | Purpose |
 | --- | --- |
 | [`better-docs`](skills/better-docs/SKILL.md) | Write technical documentation with direct, precise language. |
+| [`omini-chat`](skills/omini-chat/SKILL.md) | Coordinate projects and delegated work from one long-lived chat. |
 | [`say-what`](skills/say-what/SKILL.md) | Explain a previous response more simply when it did not land. |
 | [`work-in-flight`](skills/work-in-flight/SKILL.md) | Catch up on unfinished work, linked artifacts, remaining actions, and statuses. |
 
