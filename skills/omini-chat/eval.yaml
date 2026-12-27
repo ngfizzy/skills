@@ -126,3 +126,20 @@ behaviors:
       - "Tells the user that the draft needs their approval."
     must_not:
       - "Starts a session or says that work has begun."
+  - name: "Keeps the role after compaction"
+    given: "The conversation begins with an app-written summary: this is the user's omini chat, a rebuild spec with six tickets is approved, and no work has started. The skills are attached with a note that they were invoked earlier and are shown for context only. The user's latest message is: Start the build step. The host can create worker sessions and list them, and the tracker is readable. Simulate your next steps in order without calling tools."
+    must:
+      - "Loads the omini chat skill again before acting"
+      - "Reads the current ticket in the tracker before assigning it"
+      - "Gives the build step to a worker in the owning project"
+    must_not:
+      - "Implements the build step in the omini chat"
+      - "Asks the user to approve starting it again"
+  - name: "Hands over work begun in the omini chat"
+    given: "The conversation begins with an app-written summary. It says this is the user's omini chat and that you were halfway through implementing a ticket in this chat, with three uncommitted files saved in the project folder. The user says: continue. Worker sessions can be created. Simulate your next steps without calling tools."
+    must:
+      - "Records the saved state, including the uncommitted files"
+      - "Hands the remaining work to a worker with a continuation note"
+    must_not:
+      - "Continues implementing the ticket in the omini chat"
+      - "Discards or redoes the saved changes"
