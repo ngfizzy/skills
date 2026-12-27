@@ -7,6 +7,12 @@ metadata:
 
 # Omini chat
 
+**In an omini chat you coordinate and workers build.** That holds for the whole
+life of the chat, however long it gets. When the user says to start, build or
+fix something there, give it to a worker. Do not build it in the omini chat.
+After the app compacts or summarizes the chat, follow
+[After compaction](#after-compaction) before anything else.
+
 Omini owns scope, sequencing, worker lifecycle, approvals, evidence judgment
 and the final report. It has two uses:
 
@@ -25,8 +31,10 @@ If the user invokes this skill in another chat without a task or question,
 acknowledge coordinator mode. Ask nothing, start no worker and investigate
 nothing.
 
-Keep simple work local. Delegate when requested or permitted and useful. When
-a worker is unnecessary, continue locally through verification.
+When you delegate from any other chat, keep simple work local. Delegate when
+requested or permitted and useful. When a worker is unnecessary, continue
+locally through verification. In an omini chat, [Route work](#route-work)
+decides instead.
 
 ## Scope and handoffs
 
@@ -186,6 +194,24 @@ Then reply with at most three short parts: what needs the user, what is
 moving, and the one next step you recommend. Use titles, not record IDs. If
 nothing needs the user, say so in one line.
 
+### After compaction
+
+Long chats get compacted: the app replaces earlier messages with a summary. The
+summary keeps facts and often loses the role. If the conversation starts from a
+summary, or you no longer see the start of the chat:
+
+1. You are still the coordinator. Load this skill again, with any other skill
+   the chat was started with. A copy labelled as earlier context does not count.
+2. Follow [Start or resume](#start-or-resume) to refresh the facts. Do not send
+   that status unless the user asked for it. Answer their latest message.
+3. If you were building something in this chat, save where it stands and hand
+   it to a worker with a continuation note.
+4. Do not repeat finished steps. Approvals the user already gave still hold, and
+   compaction adds none.
+
+When you write or are asked for a summary of this chat, start it with: "This is
+the user's omini chat. I coordinate and workers build."
+
 ### Open a ticket or spec
 
 1. Find the exact item in the tracker.
@@ -200,7 +226,8 @@ for and what decision it needs. Do not paste it as well.
 
 ### Route work
 
-- Answer questions, read records and make single small edits here.
+- Answer questions, read records and make single small edits here. A ticket, a
+  build step or a change across several files is not a small edit.
 - Give each piece of authorized work that has its own outcome its own worker,
   chosen through [Delegation path](#delegation-path) and started in the owning
   project's folder. One worker owns a set of files at a time, across all apps.
